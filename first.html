@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Shridevi Metri | Portfolio</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.2s ease;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* Light Mode (default) */
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --accent: #3b82f6;
+            --accent-dark: #2563eb;
+            --border: #e2e8f0;
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --timeline-line: #cbd5e1;
+        }
+
+        body.dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --accent: #60a5fa;
+            --accent-dark: #3b82f6;
+            --border: #334155;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --timeline-line: #475569;
+        }
+
+        /* glassmorphism subtle */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease, box-shadow 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-secondary);
+            backdrop-filter: blur(12px);
+            background: rgba(var(--bg-secondary-rgb, 255,255,255), 0.8);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        body.dark nav {
+            background: rgba(30, 41, 59, 0.9);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            margin-left: 1rem;
+        }
+        .mobile-menu {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* sections */
+        section {
+            padding: 5rem 0;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* hero */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .typing-text {
+            font-size: 1.6rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            min-height: 3rem;
+        }
+        .btn-group {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(59,130,246,0.3);
+        }
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: scale(1.02);
+        }
+        .btn-outline {
+            border: 1.5px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* skills progress */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .skill-item {
+            flex: 1 1 200px;
+        }
+        .skill-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .progress-bar {
+            background: var(--border);
+            border-radius: 20px;
+            height: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: var(--accent);
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            transition: width 1s ease-out;
+        }
+
+        /* project filters & cards */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: all 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .project-card {
+            background: var(--bg-secondary);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+        }
+        .project-img {
+            height: 180px;
+            background: linear-gradient(145deg, #0f172a20, var(--accent)30);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--accent);
+        }
+        .project-info {
+            padding: 1.5rem;
+        }
+        .project-info h3 {
+            margin-bottom: 0.5rem;
+        }
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.8rem 0;
+        }
+        .project-tech span {
+            background: var(--border);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+        }
+        .project-links a {
+            color: var(--accent);
+            margin-right: 1rem;
+            text-decoration: none;
+        }
+
+        /* timeline vertical */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+            border-left: 3px solid var(--timeline-line);
+            padding-left: 2rem;
+            margin-left: 0.5rem;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -0.65rem;
+            top: 0;
+            width: 1rem;
+            height: 1rem;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        .timeline-content {
+            background: var(--bg-secondary);
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+        }
+
+        /* contact form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        .error-msg {
+            color: #ef4444;
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+        }
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .social-icons a {
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            transition: color 0.2s;
+        }
+        .social-icons a:hover {
+            color: var(--accent);
+        }
+
+        footer {
+            background: var(--bg-secondary);
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* scroll top */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: 0.2s;
+            z-index: 99;
+        }
+        .scroll-top.show {
+            opacity: 1;
+        }
+
+        /* loading animation */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.6s;
+        }
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--border);
+            border-top: 5px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: var(--bg-secondary);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .container {
+                padding: 0 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="loader-wrapper" id="loader">
+    <div class="loader"></div>
+</div>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">SM</div>
+        <div class="mobile-menu" id="mobileMenuBtn"><i class="fas fa-bars"></i></div>
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#resume" class="nav-link">Resume</a>
+            <a href="#timeline" class="nav-link">Education</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Shridevi Metri</h1>
+            <div class="typing-text" id="typing"></div>
+            <p>4th sem B.Tech student at UVCE, Bangalore | Passionate developer & problem solver</p>
+            <div class="btn-group">
+                <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> View Projects</a>
+                <a href="#contact" class="btn btn-outline"><i class="fas fa-envelope"></i> Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About + Skills -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p style="margin-bottom: 2rem; max-width: 800px;">I'm Shridevi Metri, a tech enthusiast pursuing B.Tech in Computer Science. I love building elegant web solutions and exploring backend technologies. Currently diving deep into full-stack development with Java and modern frontend tools.</p>
+            <h3 style="margin-bottom: 1rem;">Technical Skills</h3>
+            <div class="skills-grid" id="skillsContainer">
+                <!-- skills injected via js with progress bars -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects + filter -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="filters" id="filterBtns">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="java">Java</button>
+                <button class="filter-btn" data-filter="ai">AI/ML</button>
+            </div>
+            <div class="projects-grid" id="projectsContainer"></div>
+        </div>
+    </section>
+
+    <!-- Resume section -->
+    <section id="resume">
+        <div class="container">
+            <h2 class="section-title">Resume</h2>
+            <div class="glass-card" style="padding: 2rem; text-align: center;">
+                <p style="margin-bottom: 1.5rem;">Download my resume to view my complete profile, certifications, and achievements.</p>
+                <a href="#" id="downloadResumeBtn" class="btn btn-primary"><i class="fas fa-download"></i> Download Resume (PDF)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Timeline -->
+    <section id="timeline">
+        <div class="container">
+            <h2 class="section-title">Education & Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content"><h3>B.Tech (CSE) - 4th Sem</h3><p>University of Visvesvaraya College of Engineering, Bangalore | 2023 - present | CGPA: 8.6+</p></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content"><h3>12th Grade (PCMB)</h3><p>Tungal Science College, Jamkhandi | 2022 | 92%</p></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content"><h3>10th Grade</h3><p>K.R.C.R.S Kappalaguddi | 2020 | 96%</p></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content"><h3>Certifications</h3><p>Java Programming (Oracle certified), MySQL Advanced, Frontend Essentials</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-grid">
+                <div>
+                    <p><i class="fas fa-phone-alt"></i> +91 7411029155</p>
+                    <p><i class="fas fa-envelope"></i> metri9476@gmail.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Your Name">
+                        <div class="error-msg" id="nameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Email Address">
+                        <div class="error-msg" id="emailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="4" id="message" placeholder="Your Message"></textarea>
+                        <div class="error-msg" id="msgError"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2025 Shridevi Metri — Built with <i class="fas fa-heart" style="color: var(--accent);"></i> & modern web</p>
+</footer>
+
+<div class="scroll-top" id="scrollTopBtn"><i class="fas fa-arrow-up"></i></div>
+
+<script>
+    // ----- page loader
+    window.addEventListener('load', () => {
+        const loader = document.getElementById('loader');
+        loader.style.opacity = '0';
+        setTimeout(() => loader.style.display = 'none', 600);
+        initSkillsProgress();
+    });
+
+    // Theme & localstorage
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    const savedTheme = localStorage.getItem('theme');
+    if(savedTheme === 'dark') body.classList.add('dark');
+    themeToggle.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Typing effect
+    const roles = ["B.Tech Student", "Frontend Enthusiast", "Java Developer", "Problem Solver"];
+    let roleIndex = 0, charIndex = 0;
+    const typingElement = document.getElementById('typing');
+    function typeEffect() {
+        if(charIndex < roles[roleIndex].length) {
+            typingElement.textContent += roles[roleIndex].charAt(charIndex);
+            charIndex++;
+            setTimeout(typeEffect, 100);
+        } else {
+            setTimeout(() => {
+                eraseEffect();
+            }, 1500);
+        }
+    }
+    function eraseEffect() {
+        if(charIndex > 0) {
+            typingElement.textContent = roles[roleIndex].substring(0, charIndex-1);
+            charIndex--;
+            setTimeout(eraseEffect, 50);
+        } else {
+            roleIndex = (roleIndex+1) % roles.length;
+            setTimeout(typeEffect, 300);
+        }
+    }
+    typeEffect();
+
+    // Skills data (progress)
+    const skills = [
+        {name:"C/C++", level:85}, {name:"Java", level:80}, {name:"MySQL", level:75},
+        {name:"HTML/CSS/JS", level:85}, {name:"Frontend Tools", level:78}
+    ];
+    const skillsContainer = document.getElementById('skillsContainer');
+    function initSkillsProgress() {
+        skillsContainer.innerHTML = '';
+        skills.forEach(skill => {
+            const div = document.createElement('div');
+            div.className = 'skill-item';
+            div.innerHTML = `<div class="skill-name">${skill.name}</div><div class="progress-bar"><div class="progress-fill" data-level="${skill.level}"></div></div>`;
+            skillsContainer.appendChild(div);
+        });
+        // animate progress bars when visible
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const fill = entry.target.querySelector('.progress-fill');
+                    if(fill && !fill.style.width) {
+                        const level = fill.getAttribute('data-level');
+                        fill.style.width = level+'%';
+                    }
+                }
+            });
+        }, {threshold:0.3});
+        document.querySelectorAll('.skill-item').forEach(item => observer.observe(item));
+    }
+
+    // Projects data
+    const projectsData = [
+        { title:"Smart Online Exam System", category:"web", desc:"Secure online exam portal with timer & auto-grading.", tech:["Java","JSP","MySQL"], link:"#", icon:"fas fa-laptop-code" },
+        { title:"PetCare Companion", category:"web", desc:"Platform for pet adoption & vet appointments.", tech:["HTML/CSS","JS","Node.js"], link:"#", icon:"fas fa-paw" },
+        { title:"AI Image Classifier", category:"ai", desc:"Deep learning model using CNN for object detection.", tech:["Python","TensorFlow"], link:"#", icon:"fas fa-brain" },
+        { title:"Banking System (Java)", category:"java", desc:"Console based banking app with JDBC.", tech:["Java","MySQL"], link:"#", icon:"fas fa-university" }
+    ];
+    function renderProjects(filter="all") {
+        const container = document.getElementById('projectsContainer');
+        let filtered = projectsData.filter(p => filter==='all' || p.category===filter);
+        container.innerHTML = filtered.map(proj => `
+            <div class="project-card">
+                <div class="project-img"><i class="${proj.icon} fa-3x"></i></div>
+                <div class="project-info">
+                    <h3>${proj.title}</h3>
+                    <p>${proj.desc}</p>
+                    <div class="project-tech">${proj.tech.map(t => `<span>${t}</span>`).join('')}</div>
+                    <div class="project-links"><a href="${proj.link}" target="_blank"><i class="fab fa-github"></i> Code</a> <a href="#">Live Demo</a></div>
+                </div>
+            </div>
+        `).join('');
+    }
+    renderProjects();
+    // filter event
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filterVal = btn.getAttribute('data-filter');
+            renderProjects(filterVal);
+        });
+    });
+
+    // resume download (generated mock pdf)
+    const downloadBtn = document.getElementById('downloadResumeBtn');
+    downloadBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert("In a real scenario, your resume PDF would download. (Simulated)");
+        // create a dummy blob for demonstration
+        const element = document.createElement('a');
+        const file = new Blob(["Shridevi Metri - Resume\nEducation: UVCE\nSkills: C, Java, MySQL, Frontend\nProjects: Smart Exam, PetCare\nContact: metri9476@gmail.com"], {type: 'application/pdf'});
+        element.href = URL.createObjectURL(file);
+        element.download = "Shridevi_Metri_Resume.pdf";
+        document.body.appendChild(element);
+        element.click();
+        document.body.removeChild(element);
+    });
+
+    // form validation
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let isValid = true;
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+        document.getElementById('nameError').innerText = '';
+        document.getElementById('emailError').innerText = '';
+        document.getElementById('msgError').innerText = '';
+        if(!name) { document.getElementById('nameError').innerText = 'Name required'; isValid=false; }
+        if(!email || !/^\S+@\S+\.\S+$/.test(email)) { document.getElementById('emailError').innerText = 'Valid email required'; isValid=false; }
+        if(!message) { document.getElementById('msgError').innerText = 'Message cannot be empty'; isValid=false; }
+        if(isValid) alert('Thank you for reaching out, Shridevi will get back soon!');
+    });
+
+    // Smooth scrolling & active nav highlight
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            if(scrollY >= sectionTop) current = section.getAttribute('id');
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if(link.getAttribute('href') === `#${current}`) link.classList.add('active');
+        });
+        // scroll top button
+        const scrollBtn = document.getElementById('scrollTopBtn');
+        if(window.scrollY > 500) scrollBtn.classList.add('show');
+        else scrollBtn.classList.remove('show');
+    });
+    document.getElementById('scrollTopBtn').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+    document.querySelectorAll('.nav-link, .btn-group a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if(hash && hash.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(hash);
+                if(target) target.scrollIntoView({behavior:'smooth'});
+                document.getElementById('navLinks')?.classList.remove('show');
+            }
+        });
+    });
+    // mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinksDiv = document.getElementById('navLinks');
+    mobileBtn.addEventListener('click', () => navLinksDiv.classList.toggle('show'));
+    // initial progress bars visibility
+    setTimeout(() => {
+        const skillItems = document.querySelectorAll('.skill-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const fill = entry.target.querySelector('.progress-fill');
+                    if(fill && !fill.style.width) fill.style.width = fill.getAttribute('data-level')+'%';
+                }
+            });
+        }, {threshold:0.3});
+        skillItems.forEach(item => observer.observe(item));
+    }, 500);
+</script>
+</body>
+</html>
